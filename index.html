@@ -388,7 +388,7 @@ details p{color:var(--muted);font-size:14px;margin-top:10px}
 <script>
 const ORDER_EMAIL = "bambouraibrahim1470@hotmail.com"; // adresse qui reçoit les commandes
 const SHIP = 10;
-const LIVE = /netlify\.app$|maisontaleb\.be$/.test(location.hostname); // vrai site : envoi réel ; ailleurs (aperçu Claude) : simulation
+const LIVE = /netlify\.app$|github\.io$|maisontaleb\.be$/.test(location.hostname); // vrai site : envoi réel ; ailleurs (aperçu Claude) : simulation
 let lastFocus=null;
 const open=id=>{const s=document.getElementById('sheet-'+id); lastFocus=document.activeElement; s.hidden=false; document.body.style.overflow='hidden'; s.querySelector('.close').focus();};
 const close=s=>{s.hidden=true; document.body.style.overflow=''; if(lastFocus) lastFocus.focus();};
