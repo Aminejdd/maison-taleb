@@ -442,7 +442,7 @@ form.addEventListener('submit',async e=>{
   let sent=false;
   if(LIVE){ for(let i=0;i<2 && !sent;i++){ try{
     const r=await fetch('https://formsubmit.co/ajax/'+ORDER_EMAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
-    sent=r.ok; }catch(x){} }
+    const j=await r.json().catch(()=>({})); sent=r.ok && String(j.success)==='true'; }catch(x){} }
     if(!sent){ btn.disabled=false; btn.textContent='Confirmer ma précommande';
       const body=encodeURIComponent(`Précommande ${num}\n${cur.name} · taille ${cur.size} · ${total} € (livraison comprise)\n${d.prenom} ${d.nom}\n${d.email} · ${d.telephone}\n${addr}\n${d.remarque||''}`);
       err.innerHTML=`L'envoi automatique n'a pas fonctionné. <a href="mailto:${ORDER_EMAIL}?subject=${encodeURIComponent('Précommande '+num)}&body=${body}" style="color:var(--brown)">Envoie ta précommande par e-mail en un clic</a>, elle sera bien prise en compte.`;
